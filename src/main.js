@@ -32,6 +32,7 @@ function render() {
 Alpine.data('viewer', () => ({
     angle_x: 0,
     angle_y: 0,
+    scale: 100,
 
     rotate_x(angle) {
         cube.rotation.x = THREE.MathUtils.degToRad(angle);
@@ -39,6 +40,11 @@ Alpine.data('viewer', () => ({
     },
     rotate_y(angle) {
         cube.rotation.y = THREE.MathUtils.degToRad(angle);
+        render();
+    },
+    scale_cube(scale) {
+        const s = scale / 100;
+        cube.scale.set(s, s, s);
         render();
     }
 }));

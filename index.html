@@ -28,6 +28,7 @@
         <button @click="angle_x = 0; rotate_x(angle_x)">
             Reset
         </button>
+
         <label>
             Y Rotation:
             <input
@@ -42,6 +43,24 @@
         <span x-text="angle_y + '°'"></span>
 
         <button @click="angle_y = 0; rotate_y(angle_y)">
+            Reset
+        </button>
+
+        <br/>
+        <label>
+            Scale:
+            <input
+                type="range"
+                min="0"
+                max="300"
+                x-model.number="scale"
+                @input="scale_cube(scale)"
+            >
+        </label>
+
+        <span x-text="scale + '%'"></span>
+
+        <button @click="scale = 100; scale_cube(scale)">
             Reset
         </button>
     </main>
