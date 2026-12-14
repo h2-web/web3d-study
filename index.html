@@ -63,6 +63,16 @@
         <button @click="scale = 100; scale_cube(scale)">
             Reset
         </button>
+
+        <br/>
+        <label>
+            Wireframe:
+            <input
+                type="checkbox"
+                x-model="wireframe"
+                x-on:change="toggle_wireframe(wireframe)"
+            >
+        </label>
     </main>
 
     <canvas id="viewport"></canvas>
