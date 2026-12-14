@@ -1,13 +1,53 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
+<head>
+    <meta charset="UTF-8">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>web3d-study</title>
-  </head>
-  <body>
-    <div id="app"></div>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Web3D Lab 01</title>
+</head>
+
+<body>
+    <main x-data="viewer">
+        <h1>Interactive Cube</h1>
+
+        <label>
+            X Rotation:
+            <input
+                type="range"
+                min="0"
+                max="360"
+                x-model.number="angle_x"
+                @input="rotate_x(angle_x)"
+            >
+        </label>
+
+        <span x-text="angle_x + '°'"></span>
+
+        <button @click="angle_x = 0; rotate_x(angle_x)">
+            Reset
+        </button>
+        <label>
+            Y Rotation:
+            <input
+                type="range"
+                min="0"
+                max="360"
+                x-model.number="angle_y"
+                @input="rotate_y(angle_y)"
+            >
+        </label>
+
+        <span x-text="angle_y + '°'"></span>
+
+        <button @click="angle_y = 0; rotate_y(angle_y)">
+            Reset
+        </button>
+    </main>
+
+    <canvas id="viewport"></canvas>
+
     <script type="module" src="/src/main.js"></script>
-  </body>
+</body>
 </html>
