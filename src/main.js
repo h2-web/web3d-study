@@ -25,9 +25,15 @@ const cube = new THREE.Mesh(geometry, material);
 
 const geometry_sphere = new THREE.SphereGeometry(1, 32, 16);
 const sphere = new THREE.Mesh(geometry_sphere, material);
+
+const geometry_cylinder = new THREE.CylinderGeometry(1, 1, 1, 10, 1);
+const cylinder = new THREE.Mesh(geometry_cylinder, material);
+cylinder.position.set(2,1,1);
+
 let current_object = sphere;
 
 scene.add(current_object);
+scene.add(cylinder);
 
 function render() {
     renderer.render(scene, camera);
