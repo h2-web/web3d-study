@@ -39,6 +39,9 @@ const gridHelper = new THREE.GridHelper(size,division, 0x444444, 0x888888);
 gridHelper.position.set(0,0,0);
 scene.add(gridHelper);
 
+const axesHelper = new THREE.AxesHelper(5);
+scene.add(axesHelper);
+
 scene.add(current_object);
 scene.add(cylinder);
 
