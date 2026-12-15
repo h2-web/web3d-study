@@ -23,7 +23,11 @@ const geometry = new THREE.BoxGeometry(1, 1, 1);
 const material = new THREE.MeshNormalMaterial();
 const cube = new THREE.Mesh(geometry, material);
 
-scene.add(cube);
+const geometry_sphere = new THREE.SphereGeometry(1, 32, 16);
+const sphere = new THREE.Mesh(geometry_sphere, material);
+let current_object = sphere;
+
+scene.add(current_object);
 
 function render() {
     renderer.render(scene, camera);
@@ -36,22 +40,46 @@ Alpine.data('viewer', () => ({
     wireframe: false,
 
     rotate_x(angle) {
-        cube.rotation.x = THREE.MathUtils.degToRad(angle);
+        current_object.rotation.x = THREE.MathUtils.degToRad(angle);
         render();
     },
     rotate_y(angle) {
-        cube.rotation.y = THREE.MathUtils.degToRad(angle);
+        current_object.rotation.y = THREE.MathUtils.degToRad(angle);
         render();
     },
     scale_cube(scale) {
         const s = scale / 100;
-        cube.scale.set(s, s, s);
+        current_object.scale.set(s, s, s);
         render();
     },
     toggle_wireframe() {
-        cube.material.wireframe = !cube.material.wireframe;
+        current_object.material.wireframe = !current_object.material.wireframe;
         render();
-    }
+    },
+    show_alert() {
+        alert('show_alert');
+    },
+    switch_object() {
+        const p = current_object.parent;
+        if (!p) return;
+
+        let new_object = sphere;
+        let old_object = cube;
+
+        if (current_object === sphere) {
+          new_object = cube;
+          old_object = sphere;
+        }
+        new_object.position.copy(old_object.position);
+        new_object.quaternion.copy(old_object.quaternion);
+        new_object.scale.copy(old_object.scale);
+        
+        p.add(new_object);
+        p.remove(old_object);
+        current_object = new_object;
+
+        render();
+    },
 }));
 
 Alpine.start();
