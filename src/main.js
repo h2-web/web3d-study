@@ -2,6 +2,9 @@ import * as THREE from 'three';
 import Alpine from 'alpinejs';
 
 const scene = new THREE.Scene();
+const size = 10;
+const division = 10;
+
 scene.background = new THREE.Color(0xeeeeee);
 
 const camera = new THREE.PerspectiveCamera(
@@ -32,8 +35,13 @@ cylinder.position.set(2,1,1);
 
 let current_object = sphere;
 
+const gridHelper = new THREE.GridHelper(size,division, 0x444444, 0x888888);
+gridHelper.position.set(0,0,0);
+scene.add(gridHelper);
+
 scene.add(current_object);
 scene.add(cylinder);
+
 
 function render() {
     renderer.render(scene, camera);
