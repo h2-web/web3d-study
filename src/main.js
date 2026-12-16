@@ -1,10 +1,8 @@
 import * as THREE from 'three';
 import Alpine from 'alpinejs';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const scene = new THREE.Scene();
-const size = 10;
-const division = 10;
-
 scene.background = new THREE.Color(0xeeeeee);
 
 const camera = new THREE.PerspectiveCamera(
@@ -22,33 +20,41 @@ const renderer = new THREE.WebGLRenderer({
 });
 renderer.setSize(800, 500);
 
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+
 const geometry = new THREE.BoxGeometry(1, 1, 1);
 const material = new THREE.MeshNormalMaterial();
 const cube = new THREE.Mesh(geometry, material);
 
 const geometry_sphere = new THREE.SphereGeometry(1, 32, 16);
 const sphere = new THREE.Mesh(geometry_sphere, material);
+let current_object = sphere;
+scene.add(current_object);
 
 const geometry_cylinder = new THREE.CylinderGeometry(1, 1, 1, 10, 1);
 const cylinder = new THREE.Mesh(geometry_cylinder, material);
 cylinder.position.set(2,1,1);
+scene.add(cylinder);
 
-let current_object = sphere;
-
-const gridHelper = new THREE.GridHelper(size,division, 0x444444, 0x888888);
+const gridHelper = new THREE.GridHelper(10, 10, 0x444444, 0x888888);
 gridHelper.position.set(0,0,0);
 scene.add(gridHelper);
 
 const axesHelper = new THREE.AxesHelper(5);
 scene.add(axesHelper);
 
-scene.add(current_object);
-scene.add(cylinder);
-
-
 function render() {
     renderer.render(scene, camera);
 }
+
+const animate = () => {
+  requestAnimationFrame(animate);
+  controls.update();
+  render();
+};
+animate();
 
 Alpine.data('viewer', () => ({
     angle_x: 0,
