@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Web3D Lab 02</title>
+</head>
+
+<body>
+    <main x-data="robotViewer">
+        <h1>Robot Arm Viewer</h1>
+        <div class="viewer-layout">
+            <canvas id="viewport"></canvas>
+            <aside class="controls">
+                <h2>Joint Controls</h2>
+                <template
+                    x-for="name in Object.keys(angles)"
+                    :key="name">
+                    <label class="joint-control">
+                        <span x-text="name"></span>
+                        <output
+                            x-text="angles[name] + '°'"
+                        ></output>
+                        <input
+                            type="range"
+                            min="-180"
+                            max="180"
+                            step="1"
+                            :value="angles[name]"
+                            @input="setJoint(
+                                name,
+                                $event.target.value
+                            )">
+                    </label>
+                </template>
+                <button @click="reset()">
+                    Reset Pose
+                </button>
+            </aside>
+        </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
