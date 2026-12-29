@@ -32,6 +32,14 @@ function updateJoint(name, degrees) {
     viewport.render();
 }
 
+function toggleAxesHelper() {
+    const axes = robot.joints["base"].getObjectsByProperty('type', 'AxesHelper');
+    for (const a of axes) {
+      a.visible = !a.visible;
+    }
+    viewport.render();
+}
+
 function getEndEffectorPosition() {
   const position = new THREE.Vector3();
   robot.tcp.getWorldPosition(position);
@@ -51,6 +59,10 @@ Alpine.data('robotViewer', () => ({
         this.angles[name] = Number(degrees);
 
         updateJoint(name, this.angles[name]);
+    },
+
+    toggleAxes() {
+      toggleAxesHelper();
     },
 
     reset() {

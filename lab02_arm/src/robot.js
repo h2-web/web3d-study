@@ -106,7 +106,8 @@ export function createRobot() {
     wrist.add(gripper);
 
     for (const joint of [ base, shoulder, elbow, wrist]) {
-      joint.add(new THREE.AxesHelper(1.0));
+      const axesHelper = new THREE.AxesHelper(1.0);
+      joint.add(axesHelper);
     }
 
     return {

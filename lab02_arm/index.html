@@ -36,6 +36,10 @@
                             )">
                     </label>
                 </template>
+                <input type="checkbox" x-on:change="toggleAxes()" id="axes_helper" name="axes_helper" checked />
+                <label for="axes_helper">Toggle AxesHelper</label>
+                <br>
+                <br>
                 <button @click="reset()">
                     Reset Pose
                 </button>
