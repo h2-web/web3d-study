@@ -47,7 +47,17 @@ function getEndEffectorPosition() {
   return position;
 }
 
+function getTCPPosition() {
+  const p = getEndEffectorPosition();
+
+  return { x: p.x.toFixed(3), y: p.y.toFixed(3), z: p.z.toFixed(3) };
+}
+
 Alpine.data('robotViewer', () => ({
+    init () {
+        this.tcpPosition = getTCPPosition();
+    },
+
     angles: {
         base: 0,
         shoulder: 0,
@@ -55,10 +65,13 @@ Alpine.data('robotViewer', () => ({
         wrist: 0
     },
 
+    tcpPosition: { x:'0.0', y:'0.0', z:'0.0' },
+
     setJoint(name, degrees) {
         this.angles[name] = Number(degrees);
 
         updateJoint(name, this.angles[name]);
+        this.tcpPosition = getTCPPosition();
     },
 
     toggleAxes() {

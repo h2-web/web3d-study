@@ -40,6 +40,9 @@
                 <label for="axes_helper">Toggle AxesHelper</label>
                 <br>
                 <br>
+                <span x-text="'tcp: (' + tcpPosition.x + ', ' + tcpPosition.y + ', ' + tcpPosition.z + ')'"></span>
+                <br>
+                <br>
                 <button @click="reset()">
                     Reset Pose
                 </button>
