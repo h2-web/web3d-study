@@ -41,6 +41,11 @@ export function createRobot() {
     support.position.y = 0.425; // 0.3 + 0.25/2 = 0.425
     base.add(support);
 
+    base.angle = 0;
+    base.angleMin = -180;
+    base.angleMax = 180;
+    
+
     // Shoulder joint
     const shoulder = new THREE.Group();
 
@@ -65,6 +70,10 @@ export function createRobot() {
     upperArm.position.y = upperArmLength / 2;
     shoulder.add(upperArm);
 
+    shoulder.angle = 0;
+    shoulder.angleMin = -180;
+    shoulder.angleMax = 180;
+
     // Elbow joint
     const elbow = new THREE.Group();
 
@@ -88,6 +97,10 @@ export function createRobot() {
 
     forearm.position.y = forearmLength / 2;
     elbow.add(forearm);
+
+    elbow.angle = 0;
+    elbow.angleMin = -180;
+    elbow.angleMax = 180;
 
     // Wrist joint
     const wrist = new THREE.Group();
@@ -126,6 +139,10 @@ export function createRobot() {
     gripper2.position.y = 0.2;
     gripper2.position.x = 0.1;
     wrist.add(gripper2);
+
+    wrist.angle = 0;
+    wrist.angleMin = -180;
+    wrist.angleMax = 180;
 
     for (const joint of [ base, shoulder, elbow, wrist]) {
       const axesHelper = new THREE.AxesHelper(1.0);

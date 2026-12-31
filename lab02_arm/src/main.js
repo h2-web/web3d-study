@@ -11,10 +11,9 @@ const robot = createRobot();
 
 viewport.scene.add(robot.root);
 
-function updateJoint(name, degrees) {
+function updateJoint(name) {
     const joint = robot.joints[name];
-
-    const radians = THREE.MathUtils.degToRad(degrees);
+    const radians = THREE.MathUtils.degToRad(joint.angle);
 
     if (name === 'base') {
         joint.rotation.y = radians;
@@ -67,28 +66,25 @@ function getTCPPosition() {
 Alpine.data('robotViewer', () => ({
     init () {
         this.tcpPosition = getTCPPosition();
+        this.reset();
     },
 
-    angles: {
-        base: 0,
-        shoulder: 0,
-        elbow: 0,
-        wrist: 0,
-    },
-    gripper_angle: 0,
+    robot: robot,
+
+    gripperAngle: 0,
 
     tcpPosition: { x:'0.0', y:'0.0', z:'0.0' },
 
     setJoint(name, degrees) {
-        this.angles[name] = Number(degrees);
+        this.robot.joints[name].angle = Number(degrees);
 
-        updateJoint(name, this.angles[name]);
+        updateJoint(name);
         this.tcpPosition = getTCPPosition();
     },
 
     setGripper(degrees) {
-      this.gripper_angle = Number(degrees);
-      updateGripper(this.gripper_angle);
+      this.gripperAngle = Number(degrees);
+      updateGripper(this.gripperAngle);
     },
 
     toggleAxes() {
@@ -96,8 +92,8 @@ Alpine.data('robotViewer', () => ({
     },
 
     reset() {
-        for (const name of Object.keys(this.angles)) {
-            this.setJoint(name, 0);
+        for (const name of Object.keys(this.robot.joints)) {
+          updateJoint(name);
         }
     }
 }));

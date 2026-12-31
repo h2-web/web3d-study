@@ -17,20 +17,20 @@
             <aside class="controls">
                 <h2>Joint Controls</h2>
                 <template
-                    x-for="name in Object.keys(angles)"
+                    x-for="[name, joint] in Object.entries(robot.joints)"
                     :key="name"
                     >
                     <label class="joint-control">
                         <span x-text="name"></span>
                         <output
-                            x-text="angles[name] + '°'"
+                            x-text="joint.angle + '°'"
                         ></output>
                         <input
                             type="range"
-                            min="-180"
-                            max="180"
+                            x-bind:min="joint.angleMin"
+                            x-bind:max="joint.angleMax"
                             step="1"
-                            :value="angles[name]"
+                            :value="joint.angle"
                             @input="setJoint(
                                 name,
                                 $event.target.value
@@ -40,14 +40,14 @@
                 <label class="joint-control">
                     <span>Gripper</span>
                     <output
-                        x-text="gripper_angle + '°'"
+                        x-text="gripperAngle + '°'"
                     ></output>
                     <input
                         type="range"
                         min="0"
                         max="90"
                         step="1"
-                        :value="gripper_angle"
+                        :value="gripperAngle"
                         @input="setGripper(
                             $event.target.value
                         )">
