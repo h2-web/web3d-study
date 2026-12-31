@@ -18,7 +18,8 @@
                 <h2>Joint Controls</h2>
                 <template
                     x-for="name in Object.keys(angles)"
-                    :key="name">
+                    :key="name"
+                    >
                     <label class="joint-control">
                         <span x-text="name"></span>
                         <output
@@ -36,6 +37,21 @@
                             )">
                     </label>
                 </template>
+                <label class="joint-control">
+                    <span>Gripper</span>
+                    <output
+                        x-text="gripper_angle + '°'"
+                    ></output>
+                    <input
+                        type="range"
+                        min="0"
+                        max="90"
+                        step="1"
+                        :value="gripper_angle"
+                        @input="setGripper(
+                            $event.target.value
+                        )">
+                </label>
                 <input type="checkbox" x-on:change="toggleAxes()" id="axes_helper" name="axes_helper" checked />
                 <label for="axes_helper">Toggle AxesHelper</label>
                 <br>

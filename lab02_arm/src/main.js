@@ -32,6 +32,17 @@ function updateJoint(name, degrees) {
     viewport.render();
 }
 
+function updateGripper(degrees) {
+    const g1 = robot.joints.wrist.getObjectByName('gripper1');
+    const g2 = robot.joints.wrist.getObjectByName('gripper2');
+
+    const radians = THREE.MathUtils.degToRad(degrees);
+    g1.rotation.z = radians;
+    g2.rotation.z = Math.PI - radians;
+
+    viewport.render();
+}
+
 function toggleAxesHelper() {
     const axes = robot.joints["base"].getObjectsByProperty('type', 'AxesHelper');
     for (const a of axes) {
@@ -62,8 +73,9 @@ Alpine.data('robotViewer', () => ({
         base: 0,
         shoulder: 0,
         elbow: 0,
-        wrist: 0
+        wrist: 0,
     },
+    gripper_angle: 0,
 
     tcpPosition: { x:'0.0', y:'0.0', z:'0.0' },
 
@@ -72,6 +84,11 @@ Alpine.data('robotViewer', () => ({
 
         updateJoint(name, this.angles[name]);
         this.tcpPosition = getTCPPosition();
+    },
+
+    setGripper(degrees) {
+      this.gripper_angle = Number(degrees);
+      updateGripper(this.gripper_angle);
     },
 
     toggleAxes() {

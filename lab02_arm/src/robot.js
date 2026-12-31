@@ -12,6 +12,16 @@ export function createRobot() {
         roughness: 0.4
     });
 
+    const gripperMaterial = new THREE.MeshStandardMaterial({
+        color: 0xff2626,
+        roughness: 0.4
+    });
+
+    const gripperMaterial2 = new THREE.MeshStandardMaterial({
+        color: 0x26264ff,
+        roughness: 0.4
+    });
+
     // Base joint
     const base = new THREE.Group();
 
@@ -23,19 +33,19 @@ export function createRobot() {
     baseMesh.position.y = 0.15;
     base.add(baseMesh);
 
-    // Shoulder joint
-    const shoulder = new THREE.Group();
-
-    shoulder.position.y = 0.55;
-    base.add(shoulder);
-
     const support = new THREE.Mesh(
         new THREE.BoxGeometry(0.4, 0.25, 0.4),
         bodyMaterial
     );
 
-    support.position.y = 0.425;
+    support.position.y = 0.425; // 0.3 + 0.25/2 = 0.425
     base.add(support);
+
+    // Shoulder joint
+    const shoulder = new THREE.Group();
+
+    shoulder.position.y = 0.55; // 0.425 + 0.125 = 0.55
+    base.add(shoulder);
 
     const shoulderMesh = new THREE.Mesh(
         new THREE.SphereGeometry(0.22, 24, 24),
@@ -97,13 +107,25 @@ export function createRobot() {
     wrist.add(wristMesh);
 
     // End effector
-    const gripper = new THREE.Mesh(
-        new THREE.BoxGeometry(0.4, 0.4, 0.2),
-        bodyMaterial
+    const gripper1 = new THREE.Mesh(
+        new THREE.BoxGeometry(0.2, 0.8, 0.2),
+        gripperMaterial
     );
+    gripper1.name = "gripper1";
 
-    gripper.position.y = 0.2;
-    wrist.add(gripper);
+    gripper1.position.y = 0.2;
+    gripper1.position.x = -0.1;
+    wrist.add(gripper1);
+
+    const gripper2 = new THREE.Mesh(
+        new THREE.BoxGeometry(0.2, 0.8, 0.2),
+        gripperMaterial2
+    );
+    gripper2.name = "gripper2";
+
+    gripper2.position.y = 0.2;
+    gripper2.position.x = 0.1;
+    wrist.add(gripper2);
 
     for (const joint of [ base, shoulder, elbow, wrist]) {
       const axesHelper = new THREE.AxesHelper(1.0);
